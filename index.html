@@ -5,144 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luis Benavides | Automatización, paneles y aplicaciones web</title>
   <meta name="description" content="Programo robots, paneles de datos y aplicaciones web que hacen el trabajo repetitivo de tu oficina. Cuéntame qué tarea te quita más tiempo.">
-  <meta name="theme-color" content="#0a0e15">
+  <meta name="theme-color" content="#04121c">
   <meta property="og:type" content="website">
   <meta property="og:title" content="El papeleo, hecho antes de que llegues">
   <meta property="og:description" content="Automatización de procesos, paneles de datos y aplicaciones web a la medida. Luis Benavides.">
   <meta property="og:image" content="https://luistangarife.github.io/brochure/images/dashboard.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="saltar" href="#trabajos">Saltar al contenido</a>
 
   <header class="barra" id="barra">
-    <a class="marca" href="#inicio"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 19 9 8l4.5 6L17 9.5 22 19Z" fill="currentColor"/><circle cx="17.5" cy="4.5" r="2.5" fill="#f6b545"/></svg>Luis Benavides</a>
-    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <a class="marca" href="#inicio"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 19 9 8l4.5 6L17 9.5 22 19Z" fill="currentColor"/><circle cx="17.5" cy="4.5" r="2.5" fill="#ffb547"/></svg>Luis Benavides</a>
     <nav id="menu" aria-label="Principal">
       <a href="#trabajos">Trabajos</a>
       <a href="#servicios">Servicios</a>
       <a href="#calculadora">Calculadora</a>
       <a href="#preguntas">Preguntas</a>
-      <a class="boton boton-chico" data-whatsapp="Hola Luis, vi tu página y quiero contarte sobre un proyecto." href="https://wa.me/573213002421">Escribirme</a>
     </nav>
+    <div class="barra-fin">
+      <a class="boton boton-chico" data-whatsapp="Hola Luis, vi tu página y quiero contarte sobre un proyecto." href="https://wa.me/573213002421">Escribirme</a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    </div>
   </header>
 
   <main>
-    <!-- ESCENA: la noche avanza hasta las 7:00 mientras bajas -->
-    <section class="escena" id="inicio" aria-label="Presentación">
-      <div class="cuadro">
-        <canvas class="paisaje" id="noche" aria-hidden="true"></canvas>
-        <canvas class="paisaje" id="alba" aria-hidden="true"></canvas>
-        <canvas class="paisaje" id="dia" aria-hidden="true"></canvas>
-        <div class="velo-dia"></div>
-        <div class="velo"></div>
+    <!-- PORTADA: un puesto de mando con dos modos. Automático: la noche de 22:00 a 7:00. Controlado: Cronom -->
+    <section class="portada" id="inicio" aria-label="Presentación">
+      <canvas class="paisaje" id="cordillera" aria-hidden="true"></canvas>
+      <div class="velo"></div>
 
-        <div class="portatil" aria-hidden="true">
-          <div class="tapa">
-            <div class="pantalla">
-              <div class="lateral">
-                <span class="logo"></span>
-                <i data-menu="lista">Solicitudes</i>
-                <i data-menu="panel">Panel</i>
-                <i data-menu="documento">Documentos</i>
-                <i data-menu="resumen">Resumen</i>
-                <small>Ejemplo con datos ficticios</small>
-              </div>
-              <div class="contenido">
-                <div class="cabecera">
-                  <strong id="titulo-pantalla">Solicitudes</strong>
-                  <span class="reloj" id="reloj">22:00</span>
-                </div>
+      <div class="portada-cuerpo">
+        <div class="intro">
+          <h1>El papeleo, hecho antes de que llegues.</h1>
+          <p>Soy Luis Benavides. Programo robots, paneles de datos y aplicaciones web que se encargan del trabajo repetitivo de tu oficina.</p>
+          <form class="tarea" id="form-tarea">
+            <label for="tarea">¿Qué tarea te quita más tiempo?</label>
+            <div class="tarea-fila">
+              <input id="tarea" name="tarea" type="text" maxlength="200" autocomplete="off" placeholder="Pasar facturas">
+              <button class="boton" type="submit">Enviar por WhatsApp</button>
+            </div>
+          </form>
+        </div>
 
-                <div class="vista activa" data-vista="lista">
-                  <div class="progreso"><span id="progreso-texto">Robot en espera</span><div><i id="progreso"></i></div></div>
-                  <table>
-                    <thead><tr><th>Número</th><th>Trámite</th><th>Área</th><th>Estado</th></tr></thead>
-                    <tbody id="filas"></tbody>
-                  </table>
-                </div>
-
-                <div class="vista" data-vista="panel">
-                  <div class="cifras">
-                    <div><span>Resueltas</span><b id="n-hechas">0</b></div>
-                    <div><span>Pendientes</span><b id="n-faltan">48</b></div>
-                    <div><span>Por revisar</span><b>2</b></div>
-                  </div>
-                  <div class="grafica">
-                    <span>Solicitudes resueltas por hora</span>
-                    <svg viewBox="0 0 400 130" preserveAspectRatio="none">
-                      <defs><clipPath id="recorte"><rect id="recorte-r" width="400" height="130"/></clipPath>
-                      <linearGradient id="relleno" x2="0" y2="1"><stop stop-color="#2f6df0" stop-opacity=".28"/><stop offset="1" stop-color="#2f6df0" stop-opacity="0"/></linearGradient></defs>
-                      <path class="guia" d="M0 32H400M0 65H400M0 98H400M0 129H400"/>
-                      <g clip-path="url(#recorte)">
-                        <path fill="url(#relleno)" d="M0 112C40 104 55 84 90 86S140 100 170 74 220 52 250 56 300 40 325 26 380 18 400 12V130H0Z"/>
-                        <path class="linea" d="M0 112C40 104 55 84 90 86S140 100 170 74 220 52 250 56 300 40 325 26 380 18 400 12"/>
-                      </g>
-                    </svg>
-                  </div>
-                </div>
-
-                <div class="vista" data-vista="documento">
-                  <div class="hoja" id="hoja">
-                    <strong>Certificado</strong>
-                    <p>Se hace constar que</p>
-                    <p class="campo" data-texto="Ana Ejemplo Pérez"></p>
-                    <p>completó el trámite número</p>
-                    <p class="campo" data-texto="2026-0031"></p>
-                    <p>con fecha de expedición</p>
-                    <p class="campo" data-texto="29 de diciembre de 2026"></p>
-                  </div>
-                </div>
-
-                <div class="vista" data-vista="resumen">
-                  <div class="resumen">
-                    <strong>Buenos días. Esto se hizo anoche.</strong>
-                    <div class="cifras">
-                      <div><span>Solicitudes listas</span><b>46</b></div>
-                      <div><span>Para que las revises tú</span><b class="ambar">2</b></div>
-                    </div>
-                    <p>2026-0031, Inscripción: falta una firma</p>
-                    <p>2026-0044, Factura: el valor no coincide</p>
-                  </div>
-                </div>
+        <div class="puesto">
+          <div class="modos" id="modos" role="group" aria-label="Modo de trabajo" data-modo="automatico">
+            <button type="button" data-ir="automatico" aria-pressed="true"><b>Automático</b><span>Trabaja solo toda la noche</span></button>
+            <button type="button" data-ir="controlado" aria-pressed="false"><b>Controlado</b><span>Le hablas y él te pregunta</span></button>
+          </div>
+          <div class="escenas">
+            <div class="escena activa" id="automatico">
+        <div class="reloj">
+            <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Hora de la noche. Muévela para ver qué hace el robot" aria-valuemin="0" aria-valuemax="540" aria-valuenow="0" aria-valuetext="22:00">
+              <svg viewBox="-260 -260 520 520" aria-hidden="true">
+                <defs>
+                  <radialGradient id="nucleo"><stop offset=".55" stop-color="#5fe0ff" stop-opacity="0"/><stop offset=".82" stop-color="#5fe0ff" stop-opacity=".2"/><stop offset="1" stop-color="#5fe0ff" stop-opacity="0"/></radialGradient>
+                </defs>
+                <circle r="160" fill="#04121c" fill-opacity=".62"/>
+                <circle r="160" fill="url(#nucleo)"/>
+                <circle class="punteado" r="142"/>
+                <g id="marcas"></g>
+                <g id="tramos"></g>
+                <path id="recorrido"/>
+                <g id="aguja"><circle class="agarre" cy="-217" r="30"/><rect x="-11" y="-228" width="22" height="22" rx="2" transform="rotate(45 0 -217)"/></g>
+              </svg>
+              <div class="centro" aria-hidden="true">
+                <b id="hora">22:00</b>
+                <span id="estado">Robot en espera</span>
               </div>
             </div>
+            <button class="reproducir" id="reproducir" type="button">Pausar</button>
+            <p class="pista">Arrastra el rombo para adelantar la noche</p>
           </div>
-          <div class="bisagra"></div>
-          <div class="teclado"><div class="teclas"></div><div class="tactil"></div></div>
+        <div class="consola">
+          <div class="pestanas" role="group" aria-label="Elige una tarea de ejemplo">
+            <button type="button" aria-pressed="true" data-tarea="facturas">Facturas</button>
+            <button type="button" aria-pressed="false" data-tarea="certificados">Certificados</button>
+            <button type="button" aria-pressed="false" data-tarea="informe">Informe</button>
+          </div>
+          <div class="visor" id="visor"></div>
+          <ol class="bitacora" id="bitacora"></ol>
+          <small>Ejemplo con datos ficticios</small>
         </div>
-        <div class="fundido"></div>
+            </div>
+            <div class="escena" id="controlado" inert>
+        <div class="cronom">
+          <button class="orbe" id="orbe" type="button" data-modo="reposo" aria-label="Escuchar el reporte de Cronom">
+            <svg viewBox="-28 -28 456 456" aria-hidden="true">
+              <defs>
+                <radialGradient id="g"><stop offset="0" stop-color="#0a2a3d"/><stop offset=".62" stop-color="#0d3a54"/><stop offset=".86" stop-color="var(--acento)" stop-opacity=".55"/><stop offset="1" stop-color="var(--acento)" stop-opacity="0"/></radialGradient>
+              </defs>
+              <circle cx="200" cy="200" r="176" fill="#04121c" fill-opacity=".6"/>
+              <g id="r-dial"></g>
+              <circle class="ticks giro" cx="200" cy="200" r="180"/>
+              <g id="r-tareas"></g>
+              <g id="r-voz"></g>
+              <circle class="a3 giro" cx="200" cy="200" r="86"/>
+              <circle cx="200" cy="200" r="72" fill="url(#g)"/>
+              <text id="r-estado" x="200" y="200">EN ESPERA</text>
+              <text id="r-sub" x="200" y="220"></text>
+            </svg>
+          </button>
+          <p class="subtitulo" id="subtitulo" aria-live="polite"></p>
+          <div class="rapidas" id="rapidas"></div>
+        </div>
 
-        <div class="textos">
-          <div class="texto activo" data-paso="0">
-            <h1>El papeleo, hecho antes de que llegues.</h1>
-            <p>Soy Luis Benavides. Programo robots, paneles de datos y aplicaciones web que se encargan del trabajo repetitivo de tu oficina.</p>
-            <form class="tarea" id="form-tarea">
-              <label for="tarea">¿Qué tarea te quita más tiempo?</label>
-              <div class="tarea-fila">
-                <input id="tarea" name="tarea" type="text" maxlength="200" autocomplete="off" placeholder="Pasar facturas a Excel">
-                <button class="boton" type="submit">Enviar por WhatsApp</button>
-              </div>
-            </form>
-          </div>
-          <div class="texto" data-paso="1">
-            <h2>El robot revisa cada solicitud.</h2>
-            <p>Entra a los sistemas que ya usas, lee, compara y registra. Los mismos pasos que hoy haces a mano.</p>
-          </div>
-          <div class="texto" data-paso="2">
-            <h2>Los datos llegan ordenados al panel.</h2>
-            <p>Ves cuánto entró, cuánto salió y qué está atascado, sin esperar a que alguien arme el informe.</p>
-          </div>
-          <div class="texto" data-paso="3">
-            <h2>Los documentos se llenan solos.</h2>
-            <p>Certificados y constancias con el formato de tu institución y los datos ya en su sitio.</p>
-          </div>
-          <div class="texto" data-paso="4">
-            <h2>Llegas a las 7:00 y está listo.</h2>
-            <p>Lo dudoso queda aparte, para que lo decida una persona.</p>
-            <a class="boton" href="#trabajos">Ver trabajos reales</a>
+        <div class="consola consola-cronom">
+          <div class="consola-cab"><h2>Para hoy</h2><button type="button" id="voz" aria-pressed="true">Voz activada</button></div>
+          <ul class="pendientes" id="pendientes"></ul>
+          <ol class="charla" id="charla" tabindex="0" aria-label="Conversación con Cronom"></ol>
+          <form class="orden" id="orden">
+            <input id="orden-texto" type="text" maxlength="120" autocomplete="off" aria-label="Escríbele a Cronom" placeholder="Escríbele a Cronom">
+            <button type="submit">Enviar</button>
+          </form>
+          <small>Es una simulación. Los datos son inventados.</small>
+        </div>
+            </div>
           </div>
         </div>
       </div>
@@ -150,38 +129,52 @@
 
     <!-- TRABAJOS -->
     <section class="seccion" id="trabajos">
-      <h2>Ya funciona en una estación de bomberos.</h2>
-      <p class="entrada">CRONOM ONE es la plataforma que diseñé y desarrollo para el Benemérito Cuerpo de Bomberos Voluntarios de Villamaría, Caldas. Registra la emergencia en el lugar, incluso sin internet, y sincroniza cuando vuelve la señal.</p>
+      <div class="titular">
+        <h2>Ya funciona en una estación de bomberos.</h2>
+        <div>
+          <p>CRONOM ONE es la plataforma que diseñé y desarrollo para el Benemérito Cuerpo de Bomberos Voluntarios de Villamaría, Caldas. Registra la emergencia en el lugar, incluso sin internet, y sincroniza cuando vuelve la señal.</p>
+          <p class="dato">Al 8 de noviembre de 2026 guardaba <b>372 emergencias</b>, <b>189 censos</b> y <b>228 entregas de ayuda humanitaria</b>.</p>
+        </div>
+      </div>
 
       <div class="caso">
+        <figure class="ventana">
+          <div class="lienzo">
+            <img id="captura" src="images/centro-emergencias.webp" alt="Mapa con las emergencias registradas y contadores por estado" width="1351" height="689">
+            <div id="puntos"></div>
+            <p class="sin-imagen" hidden>Esta pantalla está en el <a href="https://luistangarife.github.io/brochure/">brochure de CRONOM ONE</a>.</p>
+          </div>
+        </figure>
         <div class="caso-lista" role="group" aria-label="Pantallas de CRONOM ONE">
-          <button type="button" aria-pressed="true" data-img="images/centro-emergencias.webp" data-alt="Mapa con las emergencias registradas y contadores por estado">
+          <button type="button" aria-pressed="true" data-clave="mapa" data-img="images/centro-emergencias.webp" data-alt="Mapa con las emergencias registradas y contadores por estado">
             <b>Mapa de emergencias</b><span>Cada evento queda ubicado con las coordenadas GPS del celular.</span>
+          </button>
+          <button type="button" aria-pressed="false" data-clave="estadisticas" data-img="images/estadisticas.webp" data-alt="Reportes y estadísticas con gráfica mensual">
+            <b>Estadísticas</b><span>Indicadores y comportamiento mensual para el mando.</span>
           </button>
           <button type="button" aria-pressed="false" data-img="https://luistangarife.github.io/brochure/images/dashboard.png" data-alt="Panel general con contadores de cada módulo">
             <b>Panel general</b><span>Emergencias, atención prehospitalaria, ayudas, inspecciones y censos en un solo lugar.</span>
           </button>
-          <button type="button" aria-pressed="false" data-img="images/estadisticas.webp" data-alt="Reportes y estadísticas con gráfica mensual">
-            <b>Estadísticas</b><span>Indicadores y comportamiento mensual para el mando.</span>
-          </button>
           <button type="button" aria-pressed="false" data-img="https://luistangarife.github.io/brochure/images/inspecciones.png" data-alt="Formulario de inspección de seguridad por secciones">
             <b>Inspecciones</b><span>Formulario por secciones con fotos, firma digital y certificado.</span>
           </button>
+          <a class="enlace" href="https://luistangarife.github.io/brochure/">Ver el brochure completo</a>
         </div>
-        <figure class="ventana">
-          <div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i><span>CRONOM ONE</span></div>
-          <img id="captura" src="images/centro-emergencias.webp" alt="Mapa con las emergencias registradas y contadores por estado" width="1351" height="689">
-        </figure>
       </div>
-      <p><a class="enlace" href="https://luistangarife.github.io/brochure/">Ver el brochure completo de CRONOM ONE</a></p>
 
       <div class="otros">
         <article class="uam">
-          <h3>De semanas o meses, a horas.</h3>
-          <p>En la Universidad Autónoma de Manizales automatizo trámites de admisiones y registro académico con Python, Selenium y Google Apps Script. Menos carga manual, menos errores y más tiempo para atender a las personas.</p>
-          <div class="antes-despues">
-            <div class="antes"><span>A mano</span><i></i><b>Semanas o meses</b></div>
-            <div class="despues"><span>Con el robot</span><i></i><b>Horas</b></div>
+          <div>
+            <h3>De semanas o meses, a horas.</h3>
+            <p>En la Universidad Autónoma de Manizales automatizo trámites de admisiones y registro académico con Python, Selenium y Google Apps Script. Menos carga manual, menos errores y más tiempo para atender a las personas.</p>
+          </div>
+          <div class="comparar">
+            <div class="interruptor" role="group" aria-label="Comparar cuánto toma el trámite">
+              <button type="button" aria-pressed="true" data-modo="mano">A mano</button>
+              <button type="button" aria-pressed="false" data-modo="robot">Con el robot</button>
+            </div>
+            <div class="dias" id="dias" aria-hidden="true"></div>
+            <p aria-live="polite"><b id="dias-texto">Semanas o meses</b> <small>Cada cuadro es un día. Escala ilustrativa.</small></p>
           </div>
         </article>
         <article class="sireb">
@@ -193,123 +186,169 @@
 
     <!-- SERVICIOS -->
     <section class="seccion servicios" id="servicios">
-      <h2>Qué puedo hacer por tu empresa</h2>
+      <div class="titular">
+        <h2>Qué puedo hacer por tu empresa</h2>
+        <p>Elige un servicio y pruébalo aquí mismo. Los ejemplos responden, los datos son ficticios.</p>
+      </div>
       <div class="servicios-cuerpo">
-      <div class="lista-servicios">
-        <details data-demo="robot" name="servicio" open>
-          <summary>Automatizar tareas repetitivas</summary>
-          <div>
-            <p>Un robot de software hace los pasos que hoy repite una persona: descargar, copiar, comparar, cargar, avisar.</p>
-            <p><b>Te sirve si</b> alguien de tu equipo pasa datos de un sistema a otro todas las semanas.</p>
-            <p class="con">Python, Selenium, Google Apps Script</p>
-            <a class="enlace" data-whatsapp="Hola Luis, quiero automatizar una tarea repetitiva." href="https://wa.me/573213002421">Preguntar por automatización</a>
-          </div>
-        </details>
-        <details data-demo="panel" name="servicio">
-          <summary>Construir paneles de datos</summary>
-          <div>
-            <p>Indicadores y reportes que se actualizan solos a partir de la información que ya tienes.</p>
-            <p><b>Te sirve si</b> cada informe obliga a juntar varios archivos de Excel.</p>
-            <p class="con">Paneles KPI, análisis de datos, Google Sheets</p>
-            <a class="enlace" data-whatsapp="Hola Luis, quiero un panel de datos para mi empresa." href="https://wa.me/573213002421">Preguntar por paneles</a>
-          </div>
-        </details>
-        <details data-demo="campo" name="servicio">
-          <summary>Crear aplicaciones que funcionan sin internet</summary>
-          <div>
-            <p>Aplicaciones web que se instalan en Android, iPhone y computador, con cámara, ubicación y firma.</p>
-            <p><b>Te sirve si</b> tu gente trabaja en campo y todavía llena formatos en papel.</p>
-            <p class="con">JavaScript, Firebase, PWA</p>
-            <a class="enlace" data-whatsapp="Hola Luis, quiero una aplicación que funcione sin internet." href="https://wa.me/573213002421">Preguntar por aplicaciones</a>
-          </div>
-        </details>
-        <details data-demo="sistema" name="servicio">
-          <summary>Desarrollar sistemas web a la medida</summary>
-          <div>
-            <p>Una herramienta hecha para tu proceso, con los módulos y permisos que necesitas y nada más.</p>
-            <p><b>Te sirve si</b> ningún programa del mercado encaja con tu forma de trabajar.</p>
-            <p class="con">HTML, CSS, JavaScript, Firebase</p>
-            <a class="enlace" data-whatsapp="Hola Luis, quiero un sistema web a la medida." href="https://wa.me/573213002421">Preguntar por un sistema</a>
-          </div>
-        </details>
-      </div>
-      <div class="demos" aria-hidden="true">
-        <div class="demo activa" data-demo="robot">
-          <p class="demo-titulo">Robot de facturas</p>
-          <ul class="registro"><li>Abrir el correo</li><li>Descargar 12 facturas</li><li>Comparar con la orden de compra</li><li>Registrar en el sistema</li><li class="alto">Avisar: 1 factura no coincide</li></ul>
+        <div class="lista-servicios">
+          <details data-demo="robot" name="servicio" open>
+            <summary>Automatizar tareas repetitivas</summary>
+            <div>
+              <p>Un robot de software hace los pasos que hoy repite una persona: descargar, copiar, comparar, cargar, avisar.</p>
+              <p><b>Te sirve si</b> alguien de tu equipo pasa datos de un sistema a otro todas las semanas.</p>
+              <p class="con">Python, Selenium, Google Apps Script</p>
+              <a class="enlace" data-whatsapp="Hola Luis, quiero automatizar una tarea repetitiva." href="https://wa.me/573213002421">Preguntar por automatización</a>
+            </div>
+          </details>
+          <details data-demo="panel" name="servicio">
+            <summary>Construir paneles de datos</summary>
+            <div>
+              <p>Indicadores y reportes que se actualizan solos a partir de la información que ya tienes.</p>
+              <p><b>Te sirve si</b> cada informe obliga a juntar varios archivos de Excel.</p>
+              <p class="con">Paneles KPI, análisis de datos, Google Sheets</p>
+              <a class="enlace" data-whatsapp="Hola Luis, quiero un panel de datos para mi empresa." href="https://wa.me/573213002421">Preguntar por paneles</a>
+            </div>
+          </details>
+          <details data-demo="campo" name="servicio">
+            <summary>Crear aplicaciones que funcionan sin internet</summary>
+            <div>
+              <p>Aplicaciones web que se instalan en Android, iPhone y computador, con cámara, ubicación y firma.</p>
+              <p><b>Te sirve si</b> tu gente trabaja en campo y todavía llena formatos en papel.</p>
+              <p class="con">JavaScript, Firebase, PWA</p>
+              <a class="enlace" data-whatsapp="Hola Luis, quiero una aplicación que funcione sin internet." href="https://wa.me/573213002421">Preguntar por aplicaciones</a>
+            </div>
+          </details>
+          <details data-demo="sistema" name="servicio">
+            <summary>Desarrollar sistemas web a la medida</summary>
+            <div>
+              <p>Una herramienta hecha para tu proceso, con los módulos y permisos que necesitas y nada más.</p>
+              <p><b>Te sirve si</b> ningún programa del mercado encaja con tu forma de trabajar.</p>
+              <p class="con">HTML, CSS, JavaScript, Firebase</p>
+              <a class="enlace" id="pedir-sistema" data-whatsapp="Hola Luis, quiero un sistema web a la medida." href="https://wa.me/573213002421">Preguntar por un sistema</a>
+            </div>
+          </details>
         </div>
-        <div class="demo" data-demo="panel">
-          <p class="demo-titulo">Ventas por mes</p>
-          <div class="columnas"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:47%"></i><i style="--h:66%"></i><i style="--h:60%"></i><i style="--h:82%"></i><i style="--h:94%"></i></div>
-          <div class="meses"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span></div>
-        </div>
-        <div class="demo" data-demo="campo">
-          <div class="celular">
-            <p class="sin-senal">Sin conexión. Se guarda en el celular.</p>
-            <strong>Inspección</strong>
-            <p>Ubicación <b>capturada</b></p><p>Fotos <b>3</b></p><p>Firma <b>lista</b></p>
-            <span class="falso-boton">Guardar inspección</span>
+
+        <div class="demos">
+          <div class="demo activa" data-demo="robot">
+            <h3>Pasa las facturas del correo al sistema</h3>
+            <p>Toca una factura para pasarla a mano. Cuando te canses, llama al robot.</p>
+            <div class="traspaso">
+              <div><span>Correo</span><div id="origen"></div></div>
+              <div><span>Sistema</span><div id="destino"></div></div>
+            </div>
+            <div class="demo-pie">
+              <button class="boton" type="button" id="robot-boton">Que lo haga el robot</button>
+              <p id="robot-texto" aria-live="polite">8 facturas pendientes</p>
+            </div>
+          </div>
+
+          <div class="demo" data-demo="panel">
+            <h3>Ventas del semestre</h3>
+            <div class="interruptor" id="sedes" role="group" aria-label="Filtrar por sede"></div>
+            <div class="columnas" id="columnas"></div>
+            <div class="demo-pie"><p id="panel-texto" aria-live="polite"></p></div>
+          </div>
+
+          <div class="demo" data-demo="campo">
+            <h3>Guarda una inspección sin señal</h3>
+            <p>Quita la conexión, guarda y vuelve a conectarte.</p>
+            <div class="campo-cuerpo">
+              <div class="celular">
+                <button class="senal" id="senal" type="button" role="switch" aria-checked="true"><span>Conexión a internet</span><i></i></button>
+                <p>Ubicación <b>capturada</b></p><p>Fotos <b>3</b></p><p>Firma <b>lista</b></p>
+                <button class="boton" type="button" id="guardar">Guardar inspección</button>
+              </div>
+              <div class="colas">
+                <p><b id="en-celular">0</b> esperando en el celular</p>
+                <p><b id="en-oficina">0</b> recibidas en la oficina</p>
+              </div>
+            </div>
+            <div class="demo-pie"><p id="campo-texto" aria-live="polite">Con conexión, cada inspección llega de inmediato.</p></div>
+          </div>
+
+          <div class="demo" data-demo="sistema">
+            <h3>Arma tu sistema</h3>
+            <p>Escoge los módulos que necesitas y mira cómo queda el menú.</p>
+            <div class="armar">
+              <div class="opciones" id="modulos"></div>
+              <div class="maqueta" aria-hidden="true"><div id="maqueta-menu"></div><div class="maqueta-cuerpo"><b id="maqueta-titulo"></b><i></i><i></i><i></i><i></i></div></div>
+            </div>
+            <div class="demo-pie"><a class="boton" id="enviar-modulos" href="https://wa.me/573213002421" target="_blank" rel="noopener">Cotizar estos módulos</a><p id="modulos-texto" aria-live="polite"></p></div>
           </div>
         </div>
-        <div class="demo" data-demo="sistema">
-          <p class="demo-titulo">Tu sistema</p>
-          <div class="modulos"><span>Clientes</span><span>Pedidos</span><span>Inventario</span><span>Reportes</span><span>Usuarios y permisos</span></div>
-        </div>
-        <small>Ejemplo con datos ficticios</small>
-      </div>
       </div>
     </section>
 
     <!-- CALCULADORA -->
-    <section class="seccion" id="calculadora">
+    <section class="calculadora" id="calculadora">
       <h2>¿Cuánto te cuesta hacerlo a mano?</h2>
-      <div class="calculo">
-        <form id="calc">
-          <label for="personas">Personas que hacen la tarea <output id="o-personas">2</output></label>
-          <input id="personas" type="range" min="1" max="20" value="2">
-          <label for="horas">Horas por semana, cada una <output id="o-horas">6</output></label>
-          <input id="horas" type="range" min="1" max="40" value="6">
-          <label for="valor">Costo de una hora de trabajo, en pesos</label>
-          <input id="valor" type="number" min="0" step="500" value="12000" inputmode="numeric">
-        </form>
-        <div class="resultado" aria-live="polite">
-          <p><b id="r-pesos"></b> al año</p>
-          <p><span id="r-horas"></span> horas dedicadas a esta tarea</p>
-          <a class="boton" id="r-enviar" href="https://wa.me/573213002421">Enviar cálculo por WhatsApp</a>
-          <small>Calculado con 48 semanas laborales. Es lo que cuesta hoy la tarea, no una promesa de ahorro: cuánto se puede automatizar se define al revisar el proceso.</small>
+      <form id="calc">
+        <div><label for="personas">Personas que hacen la tarea <output id="o-personas" for="personas">2</output></label>
+        <input id="personas" type="range" min="1" max="20" value="2"></div>
+        <div><label for="horas">Horas por semana, cada una <output id="o-horas" for="horas">6</output></label>
+        <input id="horas" type="range" min="1" max="40" value="6"></div>
+        <div><label for="valor">Costo de una hora de trabajo, en pesos</label>
+        <input id="valor" type="number" min="0" step="500" value="12000" inputmode="numeric"></div>
+      </form>
+      <div class="resultado">
+        <p class="monto" aria-live="polite"><b id="r-pesos"></b> al año</p>
+        <div class="semanas" id="semanas" aria-hidden="true"></div>
+        <p><b id="r-horas"></b> horas al año. <span id="r-equivale"></span></p>
+        <div class="resultado-pie">
+          <a class="boton boton-tinta" id="r-enviar" href="https://wa.me/573213002421">Enviar cálculo por WhatsApp</a>
+          <small>Calculado con 48 semanas laborales de 42 horas. Es lo que cuesta hoy la tarea, no una promesa de ahorro: cuánto se puede automatizar se define al revisar el proceso.</small>
         </div>
       </div>
     </section>
 
-    <!-- PROCESO -->
-    <section class="seccion proceso" id="proceso">
-      <h2>Cómo trabajamos</h2>
-      <ol>
-        <li><h3>Me cuentas la tarea</h3><p>Quién la hace, cada cuánto y en qué sistemas.</p></li>
-        <li><h3>Recibes una cotización</h3><p>Con el alcance por escrito, según lo que de verdad necesitas.</p></li>
-        <li><h3>Lo pruebas</h3><p>Ves una demostración con datos de prueba antes de usar los reales.</p></li>
-        <li><h3>Tu equipo lo usa</h3><p>Capacito a las personas. El soporte mensual es opcional.</p></li>
-      </ol>
-    </section>
-
-    <!-- PREGUNTAS -->
-    <section class="seccion preguntas" id="preguntas">
-      <h2>Preguntas frecuentes</h2>
-      <div>
-        <details><summary>¿Cuánto cuesta?</summary><p>Depende del alcance. Me cuentas la tarea y te envío una cotización por escrito.</p></details>
-        <details><summary>¿Cuánto tarda?</summary><p>También depende del alcance. Como referencia, implementar CRONOM ONE, que tiene seis módulos, toma unas ocho semanas.</p></details>
-        <details><summary>¿Tengo que cambiar los programas que uso?</summary><p>Normalmente no. Un robot trabaja sobre los sistemas que ya tienes. Antes de cotizar reviso si el tuyo lo permite.</p></details>
-        <details><summary>¿Qué pasa si algo falla después?</summary><p>Puedes contratar un soporte mensual que incluye corrección de errores, ajustes menores y ayuda a tu equipo.</p></details>
-        <details><summary>¿Quién hace el trabajo?</summary><p>Yo. Soy desarrollador independiente y estudio Ingeniería de Sistemas en la Universidad Autónoma de Manizales. Hablas siempre con quien escribe el código.</p></details>
+    <!-- PROCESO Y PREGUNTAS -->
+    <section class="seccion doble">
+      <div class="proceso" id="proceso">
+        <h2>Cómo trabajamos</h2>
+        <ol>
+          <li><h3>Me cuentas la tarea</h3><p>Quién la hace, cada cuánto y en qué sistemas.</p></li>
+          <li><h3>Recibes una cotización</h3><p>Con el alcance por escrito, según lo que de verdad necesitas.</p></li>
+          <li><h3>Lo pruebas</h3><p>Ves una demostración con datos de prueba antes de usar los reales.</p></li>
+          <li><h3>Tu equipo lo usa</h3><p>Capacito a las personas. El soporte mensual es opcional.</p></li>
+        </ol>
+      </div>
+      <div class="preguntas" id="preguntas">
+        <h2>Preguntas frecuentes</h2>
+        <details name="pregunta" open><summary>¿Cuánto cuesta?</summary><p>Depende del alcance. Me cuentas la tarea y te envío una cotización por escrito.</p></details>
+        <details name="pregunta"><summary>¿Cuánto tarda?</summary><p>También depende del alcance. Como referencia, implementar CRONOM ONE, que tiene seis módulos, toma unas ocho semanas.</p></details>
+        <details name="pregunta"><summary>¿Tengo que cambiar los programas que uso?</summary><p>Normalmente no. Un robot trabaja sobre los sistemas que ya tienes. Antes de cotizar reviso si el tuyo lo permite.</p></details>
+        <details name="pregunta"><summary>¿Qué pasa si algo falla después?</summary><p>Puedes contratar un soporte mensual que incluye corrección de errores, ajustes menores y ayuda a tu equipo.</p></details>
+        <details name="pregunta"><summary>¿Quién hace el trabajo?</summary><p>Yo. Soy desarrollador independiente y estudio Ingeniería de Sistemas en la Universidad Autónoma de Manizales. Hablas siempre con quien escribe el código.</p></details>
       </div>
     </section>
 
-    <!-- CIERRE -->
+    <!-- CIERRE: ya son las 7:00 -->
     <section class="cierre" id="contacto">
-      <h2>¿Qué tarea no quieres volver a hacer a mano?</h2>
-      <div class="acciones">
-        <a class="boton" data-whatsapp="Hola Luis, quiero dejar de hacer una tarea a mano. Te cuento:" href="https://wa.me/573213002421">Escribirme por WhatsApp</a>
-        <a class="enlace" href="tel:+573213002421">Llamar al 321 300 2421</a>
+      <canvas class="paisaje" id="amanecer" aria-hidden="true"></canvas>
+      <div class="cierre-cuerpo">
+        <h2>¿Qué tarea no quieres volver a hacer a mano?</h2>
+        <form class="mensaje" id="mensaje">
+          <label for="m-tarea">La tarea</label>
+          <input id="m-tarea" type="text" maxlength="200" autocomplete="off" placeholder="Pasar facturas a Excel">
+          <fieldset><legend>¿Cada cuánto se hace?</legend><div class="opciones">
+            <label><input type="radio" name="frecuencia" value="todos los días"><span>Todos los días</span></label>
+            <label><input type="radio" name="frecuencia" value="cada semana"><span>Cada semana</span></label>
+            <label><input type="radio" name="frecuencia" value="cada mes"><span>Cada mes</span></label>
+          </div></fieldset>
+          <fieldset><legend>¿Dónde está la información?</legend><div class="opciones">
+            <label><input type="checkbox" name="fuente" value="Excel"><span>Excel</span></label>
+            <label><input type="checkbox" name="fuente" value="correos"><span>Correos</span></label>
+            <label><input type="checkbox" name="fuente" value="papel"><span>Papel</span></label>
+            <label><input type="checkbox" name="fuente" value="una página o sistema"><span>Una página o sistema</span></label>
+          </div></fieldset>
+          <p class="burbuja" id="burbuja" aria-live="polite"></p>
+          <div class="acciones">
+            <button class="boton" type="submit">Enviar por WhatsApp</button>
+            <a class="enlace" href="tel:+573213002421">Llamar al 321 300 2421</a>
+          </div>
+        </form>
       </div>
       <footer>
         <span>Luis Alberto Benavides Tangarife, Manizales, Colombia</span>
@@ -320,7 +359,12 @@
       </footer>
     </section>
   </main>
-
+  <script src="cordillera.js"></script>
   <script src="script.js"></script>
+  <script src="automatico.js"></script>
+  <script src="voz/frases.js"></script>
+  <script src="voz/grabada.js"></script>
+  <script src="cronom.js"></script>
+  <script src="modos.js"></script>
 </body>
 </html>

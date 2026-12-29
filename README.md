@@ -34,8 +34,25 @@ Para publicar un cambio: `git add . && git commit -m "Cambio" && git push`
 | Quiero cambiar | Archivo |
 |---|---|
 | Textos, servicios, preguntas | `index.html` |
-| Colores | `styles.css`, bloque `:root` (la luz del paisaje está en `dibujarPaisaje`, en `script.js`) |
+| Colores | `styles.css`, bloque `:root`; los de la cordillera, en `NOCHE` y `ALBA` de `cordillera.js` |
 | Número de WhatsApp | `WHATSAPP` en `script.js`, y busca `573213002421` en `index.html` |
-| Datos de ejemplo del portátil | `TRAMITES` en `script.js` y la sección `escena` de `index.html` |
+| Lo que dice Cronom | `voz/frases.js` |
+| Modo automático: tareas y duración | `TAREAS` y `SEGUNDOS` en `automatico.js` |
+| Modo controlado: tareas y a qué responde Cronom | `PENDIENTES` y `entender` en `cronom.js` |
+| Puntos sobre las capturas de CRONOM ONE | `PUNTOS` en `script.js` |
+| Cifras de CRONOM ONE y su fecha | párrafo `dato` en `index.html`, y `PUNTOS` en `script.js` |
+| Datos de las demos de servicios | `FACTURAS`, `SEDES` y `MODULOS` en `script.js` |
 
-Las capturas "Panel general" e "Inspecciones" se cargan desde el repositorio `brochure`. Si lo borras, copia esas imágenes a `images/`.
+Las capturas "Panel general" e "Inspecciones" se cargan desde el repositorio `brochure`. Si lo borras, copia esas imágenes a `images/` y cambia su `data-img` en `index.html`.
+
+## La voz de Cronom
+
+Sin hacer nada más, Cronom habla con la voz en español que tenga el navegador de quien visita, así que suena distinto en cada equipo. Si no hay ninguna, solo muestra el texto.
+
+Para que hable con tu voz de Piper, en el PC donde está Cronom:
+
+```bash
+python herramientas/grabar_voz.py "C:\ruta\a\la\carpeta\de\cronom"
+```
+
+Graba cada frase en `voz/` y la página empieza a usarlas. Con ffmpeg instalado quedan en mp3 y pesan mucho menos. Repítelo si cambias `voz/frases.js`.
