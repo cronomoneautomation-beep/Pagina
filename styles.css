@@ -404,3 +404,11 @@ footer nav { display: flex; gap: 1.5rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+/* Botones que envían por WhatsApp */
+#form-tarea .boton,
+#mensaje .boton,
+#r-enviar { background: #25d366; color: #04121c; }
+#form-tarea .boton:hover,
+#mensaje .boton:hover,
+#r-enviar:hover { background: #5be08a; }
+#r-enviar { box-shadow: 0 0 0 2px #1c1002; }
