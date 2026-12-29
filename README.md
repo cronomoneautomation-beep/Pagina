@@ -34,7 +34,7 @@ Para publicar un cambio: `git add . && git commit -m "Cambio" && git push`
 | Quiero cambiar | Archivo |
 |---|---|
 | Textos, servicios, preguntas | `index.html` |
-| Colores | `styles.css`, bloque `:root` |
+| Colores | `styles.css`, bloque `:root` (la luz del paisaje está en `dibujarPaisaje`, en `script.js`) |
 | Número de WhatsApp | `WHATSAPP` en `script.js`, y busca `573213002421` en `index.html` |
 | Datos de ejemplo del portátil | `TRAMITES` en `script.js` y la sección `escena` de `index.html` |
 

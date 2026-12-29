@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luis Benavides | Automatización, paneles y aplicaciones web</title>
   <meta name="description" content="Programo robots, paneles de datos y aplicaciones web que hacen el trabajo repetitivo de tu oficina. Cuéntame qué tarea te quita más tiempo.">
-  <meta name="theme-color" content="#0b1c30">
+  <meta name="theme-color" content="#0a0e15">
   <meta property="og:type" content="website">
   <meta property="og:title" content="El papeleo, hecho antes de que llegues">
   <meta property="og:description" content="Automatización de procesos, paneles de datos y aplicaciones web a la medida. Luis Benavides.">
   <meta property="og:image" content="https://luistangarife.github.io/brochure/images/dashboard.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="saltar" href="#trabajos">Saltar al contenido</a>
 
   <header class="barra" id="barra">
-    <a class="marca" href="#inicio">Luis Benavides</a>
+    <a class="marca" href="#inicio"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 19 9 8l4.5 6L17 9.5 22 19Z" fill="currentColor"/><circle cx="17.5" cy="4.5" r="2.5" fill="#f6b545"/></svg>Luis Benavides</a>
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
     <nav id="menu" aria-label="Principal">
       <a href="#trabajos">Trabajos</a>
@@ -33,69 +33,87 @@
     <!-- ESCENA: la noche avanza hasta las 7:00 mientras bajas -->
     <section class="escena" id="inicio" aria-label="Presentación">
       <div class="cuadro">
-        <div class="cielo noche"></div>
-        <div class="cielo alba"></div>
-        <div class="cielo dia"></div>
+        <canvas class="paisaje" id="noche" aria-hidden="true"></canvas>
+        <canvas class="paisaje" id="alba" aria-hidden="true"></canvas>
+        <canvas class="paisaje" id="dia" aria-hidden="true"></canvas>
+        <div class="velo-dia"></div>
+        <div class="velo"></div>
 
-        <svg class="montanas" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <path class="nevado" d="M0 230 L160 190 L300 205 L470 130 L560 96 L620 84 L690 92 L760 82 L850 120 L980 180 L1120 160 L1270 200 L1440 170 V420 H0Z"/>
-          <path class="nieve" d="M505 116 L560 96 L620 84 L690 92 L760 82 L826 110 L790 116 L752 104 L716 120 L668 106 L622 122 L584 108 L548 122Z"/>
-          <path class="cerro" d="M0 290 L130 250 L290 290 L430 235 L600 285 L780 228 L950 280 L1110 236 L1290 285 L1440 250 V420 H0Z"/>
-          <path class="ladera" d="M0 350 L190 312 L380 346 L560 306 L760 344 L960 304 L1180 342 L1440 306 V420 H0Z"/>
-          <g class="luces" id="luces"></g>
-        </svg>
-
-        <div class="escritorio"></div>
-        <div class="pila" id="pila" aria-hidden="true"></div>
-
-        <div class="portatil" id="portatil" aria-hidden="true">
+        <div class="portatil" aria-hidden="true">
           <div class="tapa">
             <div class="pantalla">
-              <div class="sistema">
-                <span id="titulo-pantalla">Solicitudes pendientes</span>
-                <span class="reloj" id="reloj">22:00</span>
+              <div class="lateral">
+                <span class="logo"></span>
+                <i data-menu="lista">Solicitudes</i>
+                <i data-menu="panel">Panel</i>
+                <i data-menu="documento">Documentos</i>
+                <i data-menu="resumen">Resumen</i>
+                <small>Ejemplo con datos ficticios</small>
               </div>
-
-              <div class="vista activa" data-vista="lista">
-                <table>
-                  <thead><tr><th>Solicitud</th><th>Trámite</th><th>Estado</th></tr></thead>
-                  <tbody id="filas"></tbody>
-                </table>
-              </div>
-
-              <div class="vista" data-vista="panel">
-                <div class="cifras">
-                  <div><b id="n-hechas">0</b><span>resueltas</span></div>
-                  <div><b id="n-faltan">48</b><span>pendientes</span></div>
+              <div class="contenido">
+                <div class="cabecera">
+                  <strong id="titulo-pantalla">Solicitudes</strong>
+                  <span class="reloj" id="reloj">22:00</span>
                 </div>
-                <div class="barras" id="barras"></div>
-              </div>
 
-              <div class="vista" data-vista="documento">
-                <div class="hoja" id="hoja">
-                  <strong>Certificado</strong>
-                  <p>Se hace constar que</p>
-                  <p class="campo" data-texto="Ana Ejemplo Pérez"></p>
-                  <p>completó el trámite número</p>
-                  <p class="campo" data-texto="2026-0031"></p>
-                  <p>con fecha de expedición</p>
-                  <p class="campo" data-texto="29 de diciembre"></p>
+                <div class="vista activa" data-vista="lista">
+                  <div class="progreso"><span id="progreso-texto">Robot en espera</span><div><i id="progreso"></i></div></div>
+                  <table>
+                    <thead><tr><th>Número</th><th>Trámite</th><th>Área</th><th>Estado</th></tr></thead>
+                    <tbody id="filas"></tbody>
+                  </table>
+                </div>
+
+                <div class="vista" data-vista="panel">
+                  <div class="cifras">
+                    <div><span>Resueltas</span><b id="n-hechas">0</b></div>
+                    <div><span>Pendientes</span><b id="n-faltan">48</b></div>
+                    <div><span>Por revisar</span><b>2</b></div>
+                  </div>
+                  <div class="grafica">
+                    <span>Solicitudes resueltas por hora</span>
+                    <svg viewBox="0 0 400 130" preserveAspectRatio="none">
+                      <defs><clipPath id="recorte"><rect id="recorte-r" width="400" height="130"/></clipPath>
+                      <linearGradient id="relleno" x2="0" y2="1"><stop stop-color="#2f6df0" stop-opacity=".28"/><stop offset="1" stop-color="#2f6df0" stop-opacity="0"/></linearGradient></defs>
+                      <path class="guia" d="M0 32H400M0 65H400M0 98H400M0 129H400"/>
+                      <g clip-path="url(#recorte)">
+                        <path fill="url(#relleno)" d="M0 112C40 104 55 84 90 86S140 100 170 74 220 52 250 56 300 40 325 26 380 18 400 12V130H0Z"/>
+                        <path class="linea" d="M0 112C40 104 55 84 90 86S140 100 170 74 220 52 250 56 300 40 325 26 380 18 400 12"/>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="vista" data-vista="documento">
+                  <div class="hoja" id="hoja">
+                    <strong>Certificado</strong>
+                    <p>Se hace constar que</p>
+                    <p class="campo" data-texto="Ana Ejemplo Pérez"></p>
+                    <p>completó el trámite número</p>
+                    <p class="campo" data-texto="2026-0031"></p>
+                    <p>con fecha de expedición</p>
+                    <p class="campo" data-texto="29 de diciembre de 2026"></p>
+                  </div>
+                </div>
+
+                <div class="vista" data-vista="resumen">
+                  <div class="resumen">
+                    <strong>Buenos días. Esto se hizo anoche.</strong>
+                    <div class="cifras">
+                      <div><span>Solicitudes listas</span><b>46</b></div>
+                      <div><span>Para que las revises tú</span><b class="ambar">2</b></div>
+                    </div>
+                    <p>2026-0031, Inscripción: falta una firma</p>
+                    <p>2026-0044, Factura: el valor no coincide</p>
+                  </div>
                 </div>
               </div>
-
-              <div class="vista" data-vista="resumen">
-                <div class="resumen">
-                  <strong>Buenos días</strong>
-                  <p><b>46</b> solicitudes listas</p>
-                  <p class="revisar"><b>2</b> para que las revises tú</p>
-                </div>
-              </div>
-
-              <small class="aviso">Ejemplo con datos ficticios</small>
             </div>
           </div>
-          <div class="base"></div>
+          <div class="bisagra"></div>
+          <div class="teclado"><div class="teclas"></div><div class="tactil"></div></div>
         </div>
+        <div class="fundido"></div>
 
         <div class="textos">
           <div class="texto activo" data-paso="0">
@@ -151,17 +169,22 @@
           </button>
         </div>
         <figure class="ventana">
+          <div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i><span>CRONOM ONE</span></div>
           <img id="captura" src="images/centro-emergencias.webp" alt="Mapa con las emergencias registradas y contadores por estado" width="1351" height="689">
         </figure>
       </div>
       <p><a class="enlace" href="https://luistangarife.github.io/brochure/">Ver el brochure completo de CRONOM ONE</a></p>
 
       <div class="otros">
-        <article class="otro-grande">
+        <article class="uam">
           <h3>De semanas o meses, a horas.</h3>
           <p>En la Universidad Autónoma de Manizales automatizo trámites de admisiones y registro académico con Python, Selenium y Google Apps Script. Menos carga manual, menos errores y más tiempo para atender a las personas.</p>
+          <div class="antes-despues">
+            <div class="antes"><span>A mano</span><i></i><b>Semanas o meses</b></div>
+            <div class="despues"><span>Con el robot</span><i></i><b>Horas</b></div>
+          </div>
         </article>
-        <article>
+        <article class="sireb">
           <h3>SIREB</h3>
           <p>Tablero de incidentes para bomberos, con estimación de riesgo y un asistente de inteligencia artificial para consultar los datos.</p>
         </article>
@@ -171,8 +194,9 @@
     <!-- SERVICIOS -->
     <section class="seccion servicios" id="servicios">
       <h2>Qué puedo hacer por tu empresa</h2>
+      <div class="servicios-cuerpo">
       <div class="lista-servicios">
-        <details name="servicio" open>
+        <details data-demo="robot" name="servicio" open>
           <summary>Automatizar tareas repetitivas</summary>
           <div>
             <p>Un robot de software hace los pasos que hoy repite una persona: descargar, copiar, comparar, cargar, avisar.</p>
@@ -181,7 +205,7 @@
             <a class="enlace" data-whatsapp="Hola Luis, quiero automatizar una tarea repetitiva." href="https://wa.me/573213002421">Preguntar por automatización</a>
           </div>
         </details>
-        <details name="servicio">
+        <details data-demo="panel" name="servicio">
           <summary>Construir paneles de datos</summary>
           <div>
             <p>Indicadores y reportes que se actualizan solos a partir de la información que ya tienes.</p>
@@ -190,7 +214,7 @@
             <a class="enlace" data-whatsapp="Hola Luis, quiero un panel de datos para mi empresa." href="https://wa.me/573213002421">Preguntar por paneles</a>
           </div>
         </details>
-        <details name="servicio">
+        <details data-demo="campo" name="servicio">
           <summary>Crear aplicaciones que funcionan sin internet</summary>
           <div>
             <p>Aplicaciones web que se instalan en Android, iPhone y computador, con cámara, ubicación y firma.</p>
@@ -199,7 +223,7 @@
             <a class="enlace" data-whatsapp="Hola Luis, quiero una aplicación que funcione sin internet." href="https://wa.me/573213002421">Preguntar por aplicaciones</a>
           </div>
         </details>
-        <details name="servicio">
+        <details data-demo="sistema" name="servicio">
           <summary>Desarrollar sistemas web a la medida</summary>
           <div>
             <p>Una herramienta hecha para tu proceso, con los módulos y permisos que necesitas y nada más.</p>
@@ -208,6 +232,31 @@
             <a class="enlace" data-whatsapp="Hola Luis, quiero un sistema web a la medida." href="https://wa.me/573213002421">Preguntar por un sistema</a>
           </div>
         </details>
+      </div>
+      <div class="demos" aria-hidden="true">
+        <div class="demo activa" data-demo="robot">
+          <p class="demo-titulo">Robot de facturas</p>
+          <ul class="registro"><li>Abrir el correo</li><li>Descargar 12 facturas</li><li>Comparar con la orden de compra</li><li>Registrar en el sistema</li><li class="alto">Avisar: 1 factura no coincide</li></ul>
+        </div>
+        <div class="demo" data-demo="panel">
+          <p class="demo-titulo">Ventas por mes</p>
+          <div class="columnas"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:47%"></i><i style="--h:66%"></i><i style="--h:60%"></i><i style="--h:82%"></i><i style="--h:94%"></i></div>
+          <div class="meses"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span></div>
+        </div>
+        <div class="demo" data-demo="campo">
+          <div class="celular">
+            <p class="sin-senal">Sin conexión. Se guarda en el celular.</p>
+            <strong>Inspección</strong>
+            <p>Ubicación <b>capturada</b></p><p>Fotos <b>3</b></p><p>Firma <b>lista</b></p>
+            <span class="falso-boton">Guardar inspección</span>
+          </div>
+        </div>
+        <div class="demo" data-demo="sistema">
+          <p class="demo-titulo">Tu sistema</p>
+          <div class="modulos"><span>Clientes</span><span>Pedidos</span><span>Inventario</span><span>Reportes</span><span>Usuarios y permisos</span></div>
+        </div>
+        <small>Ejemplo con datos ficticios</small>
+      </div>
       </div>
     </section>
 
